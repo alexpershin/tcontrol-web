@@ -110,14 +110,23 @@ function loadDataFromServer() {
 function requestErrorProcessing(jqXHR, textStatus, errorThrown, logMessage) {
     hideGlobalLoader()
     console.log(jqXHR.status)
-    if(jqXHR.status == 403){
+    if(jqXHR.status == 401){
         const userConfirmed = confirm("Authorization error! Login?")
         if (userConfirmed) {
             redirectToLogin()
         } else {
             console.log("Action canceled by user.");
         }
-    } else {
+    }
+    else if(jqXHR.status == 403){
+            const userConfirmed = confirm("Forbidden! Login with user how has rights?")
+            if (userConfirmed) {
+                redirectToLogin()
+            } else {
+                console.log("Action canceled by user.");
+            }
+    }
+    else {
         showAlert(logMessage, jqXHR, textStatus)
     }
 }

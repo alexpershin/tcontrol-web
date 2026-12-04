@@ -102,7 +102,7 @@ function rollbackHeating(sensorElementId, sensorValue, currentTemperatures){
         error: function (jqXHR, textStatus, errorThrown) {
             hideSensorLoader(sensorElementId)
             popUpElement.style.visibility='hidden'
-            alert("Error try again later: " + textStatus)
+            requestErrorProcessing(jqXHR, textStatus, errorThrown, "Error try again later: " + textStatus)
         },
         complete: function () {
             hideSensorLoader(sensorElementId)
